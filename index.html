@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>2026: Ein Jahr, ein Blick</title>
+<meta property="og:title" content="2026: Ein Jahr, ein Blick"><meta property="og:image" content="https://popesick.github.io/jahresfilm/vorschau.jpg">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#14181b;color:#e9ecea;font:17px/1.55 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:clamp(16px,3vw,40px)}
+h1{font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.15;margin:0 0 .3em;font-weight:650}
+p{margin:0 0 1.4em;color:#b4bcb9;max-width:62ch}
+video,img{display:block;width:100%;height:auto;border-radius:6px;background:#000}video{aspect-ratio:16/9}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;margin:14px 0 56px}
+button{font:inherit;font-size:15px;padding:10px 6px;border:0;border-radius:6px;background:#242b2f;color:inherit;cursor:pointer}
+button:hover{background:#343e43}button[aria-current=true]{background:#e9ecea;color:#14181b}
+:focus-visible{outline:3px solid #e8a33d;outline-offset:2px}
+h2{font-size:1.35rem;margin:0 0 .3em}a{color:#f0b75c}
+</style></head><body><main>
+<h1>2026: Ein Jahr, ein Blick</h1>
+<p>294 Tage, vom 3. Januar bis zum 22. Dezember, fast immer aus demselben Fenster fotografiert.</p>
+<video id="film" controls autoplay muted playsinline preload="metadata" poster="vorschau.jpg" src="jahresfilm.mp4?v=1797944860"></video>
+<nav aria-label="Zu einem Monat springen"><button type="button" data-t="3.33">Januar</button><button type="button" data-t="33.93">Februar</button><button type="button" data-t="39.93">März</button><button type="button" data-t="70.53">April</button><button type="button" data-t="98.53">Mai</button><button type="button" data-t="124.53">Juni</button><button type="button" data-t="150.53">Juli</button><button type="button" data-t="175.53">August</button><button type="button" data-t="204.53">September</button><button type="button" data-t="231.53">Oktober</button><button type="button" data-t="261.33">November</button><button type="button" data-t="286.73">Dezember</button></nav>
+<h2>Zwölf Monate in einem Bild</h2>
+<p>Jeder Streifen zeigt einen Tag aus einem Monat. <a href="monate.jpg?v=1797944860" download="jahresfilm-2026-monate.jpg">Bild herunterladen</a> oder <a href="jahresfilm.mp4?v=1797944860" download="jahresfilm-2026.mp4">Film herunterladen</a>.</p>
+<img src="monate.jpg?v=1797944860" width="1920" height="1080" loading="lazy" alt="Dasselbe Motiv in zwölf senkrechten Streifen, von Januar links bis Dezember rechts">
+</main><script>
+const f=document.getElementById('film'),k=[...document.querySelectorAll('nav button')];
+k.forEach(b=>b.onclick=()=>{f.currentTime=+b.dataset.t;f.play()});
+f.addEventListener('timeupdate',()=>{const a=k.filter(b=>+b.dataset.t<=f.currentTime+.05).pop();k.forEach(b=>b.setAttribute('aria-current',b===a))});
+</script></body></html>
