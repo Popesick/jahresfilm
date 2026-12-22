@@ -18,17 +18,17 @@ h2{font-size:1.35rem;margin:0 0 .3em}a{color:#f0b75c}
 </style></head><body><main>
 <h1>2026: Ein Jahr, ein Blick</h1>
 <p>294 Tage, vom 3. Januar bis zum 22. Dezember, fast immer aus demselben Fenster fotografiert.</p>
-<video id="film" controls autoplay muted playsinline preload="metadata" poster="vorschau.jpg" src="jahresfilm.mp4?v=1797949178"></video>
-<button type="button" id="ton">Mit Musik von vorn abspielen</button>
+<video id="film" controls autoplay muted playsinline preload="metadata" poster="vorschau.jpg" src="jahresfilm.mp4?v=1797949498"></video>
+<button type="button" id="ton">🔊 Mit Musik von vorn abspielen</button>
 <nav aria-label="Zu einem Monat springen"><button type="button" data-t="3.33">Januar</button><button type="button" data-t="33.93">Februar</button><button type="button" data-t="39.93">März</button><button type="button" data-t="70.53">April</button><button type="button" data-t="98.53">Mai</button><button type="button" data-t="124.53">Juni</button><button type="button" data-t="150.53">Juli</button><button type="button" data-t="175.53">August</button><button type="button" data-t="204.53">September</button><button type="button" data-t="231.53">Oktober</button><button type="button" data-t="261.33">November</button><button type="button" data-t="286.73">Dezember</button></nav>
 <h2>Zwölf Monate in einem Bild</h2>
-<p>Jeder Streifen zeigt einen Tag aus einem Monat. <a href="monate.jpg?v=1797949178" download="jahresfilm-2026-monate.jpg">Bild herunterladen</a> oder <a href="jahresfilm.mp4?v=1797949178" download="jahresfilm-2026.mp4">Film herunterladen</a>.</p>
-<img src="monate.jpg?v=1797949178" width="1920" height="1080" loading="lazy" alt="Dasselbe Motiv in zwölf senkrechten Streifen, von Januar links bis Dezember rechts">
+<p>Jeder Streifen zeigt einen Tag aus einem Monat. <a href="monate.jpg?v=1797949498" download="jahresfilm-2026-monate.jpg">Bild herunterladen</a> oder <a href="jahresfilm.mp4?v=1797949498" download="jahresfilm-2026.mp4">Film herunterladen</a>.</p>
+<img src="monate.jpg?v=1797949498" width="1920" height="1080" loading="lazy" alt="Dasselbe Motiv in zwölf senkrechten Streifen, von Januar links bis Dezember rechts">
 <p style="margin-top:2em;font-size:15px">Temperaturen: Deutscher Wetterdienst, gemessene Tageshöchstwerte der Region.</p>
 </main><script>
 const f=document.getElementById('film'),k=[...document.querySelectorAll('nav button')];
 const ton=document.getElementById('ton');ton.onclick=()=>{f.muted=false;f.volume=1;f.currentTime=0;f.play()};
 f.addEventListener('volumechange',()=>{ton.hidden=!f.muted});
-k.forEach(b=>b.onclick=()=>{f.currentTime=+b.dataset.t;f.play()});
+k.forEach(b=>b.onclick=()=>{f.muted=false;f.currentTime=+b.dataset.t;f.play()});
 f.addEventListener('timeupdate',()=>{const a=k.filter(b=>+b.dataset.t<=f.currentTime+.05).pop();k.forEach(b=>b.setAttribute('aria-current',b===a))});
 </script></body></html>
