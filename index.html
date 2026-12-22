@@ -9,6 +9,7 @@ main{max-width:1280px;margin:auto;padding:clamp(16px,3vw,40px)}
 h1{font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.15;margin:0 0 .3em;font-weight:650}
 p{margin:0 0 1.4em;color:#b4bcb9;max-width:62ch}
 video,img{display:block;width:100%;height:auto;border-radius:6px;background:#000}video{aspect-ratio:16/9}
+#ton{display:block;width:100%;margin-top:14px;padding:14px;font-size:17px;font-weight:600;background:#f0b75c;color:#14181b}#ton:hover{background:#ffcb78}#ton[hidden]{display:none}
 nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;margin:14px 0 56px}
 button{font:inherit;font-size:15px;padding:10px 6px;border:0;border-radius:6px;background:#242b2f;color:inherit;cursor:pointer}
 button:hover{background:#343e43}button[aria-current=true]{background:#e9ecea;color:#14181b}
@@ -17,14 +18,17 @@ h2{font-size:1.35rem;margin:0 0 .3em}a{color:#f0b75c}
 </style></head><body><main>
 <h1>2026: Ein Jahr, ein Blick</h1>
 <p>294 Tage, vom 3. Januar bis zum 22. Dezember, fast immer aus demselben Fenster fotografiert.</p>
-<video id="film" controls autoplay muted playsinline preload="metadata" poster="vorschau.jpg" src="jahresfilm.mp4?v=1797947988"></video>
+<video id="film" controls autoplay muted playsinline preload="metadata" poster="vorschau.jpg" src="jahresfilm.mp4?v=1797949178"></video>
+<button type="button" id="ton">Mit Musik von vorn abspielen</button>
 <nav aria-label="Zu einem Monat springen"><button type="button" data-t="3.33">Januar</button><button type="button" data-t="33.93">Februar</button><button type="button" data-t="39.93">März</button><button type="button" data-t="70.53">April</button><button type="button" data-t="98.53">Mai</button><button type="button" data-t="124.53">Juni</button><button type="button" data-t="150.53">Juli</button><button type="button" data-t="175.53">August</button><button type="button" data-t="204.53">September</button><button type="button" data-t="231.53">Oktober</button><button type="button" data-t="261.33">November</button><button type="button" data-t="286.73">Dezember</button></nav>
 <h2>Zwölf Monate in einem Bild</h2>
-<p>Jeder Streifen zeigt einen Tag aus einem Monat. <a href="monate.jpg?v=1797947988" download="jahresfilm-2026-monate.jpg">Bild herunterladen</a> oder <a href="jahresfilm.mp4?v=1797947988" download="jahresfilm-2026.mp4">Film herunterladen</a>.</p>
-<img src="monate.jpg?v=1797947988" width="1920" height="1080" loading="lazy" alt="Dasselbe Motiv in zwölf senkrechten Streifen, von Januar links bis Dezember rechts">
+<p>Jeder Streifen zeigt einen Tag aus einem Monat. <a href="monate.jpg?v=1797949178" download="jahresfilm-2026-monate.jpg">Bild herunterladen</a> oder <a href="jahresfilm.mp4?v=1797949178" download="jahresfilm-2026.mp4">Film herunterladen</a>.</p>
+<img src="monate.jpg?v=1797949178" width="1920" height="1080" loading="lazy" alt="Dasselbe Motiv in zwölf senkrechten Streifen, von Januar links bis Dezember rechts">
 <p style="margin-top:2em;font-size:15px">Temperaturen: Deutscher Wetterdienst, gemessene Tageshöchstwerte der Region.</p>
 </main><script>
 const f=document.getElementById('film'),k=[...document.querySelectorAll('nav button')];
+const ton=document.getElementById('ton');ton.onclick=()=>{f.muted=false;f.volume=1;f.currentTime=0;f.play()};
+f.addEventListener('volumechange',()=>{ton.hidden=!f.muted});
 k.forEach(b=>b.onclick=()=>{f.currentTime=+b.dataset.t;f.play()});
 f.addEventListener('timeupdate',()=>{const a=k.filter(b=>+b.dataset.t<=f.currentTime+.05).pop();k.forEach(b=>b.setAttribute('aria-current',b===a))});
 </script></body></html>
